@@ -1,0 +1,6 @@
+{
+  "name": "Flanagan Springs Kennel",
+  "description": "Family-oriented Ryman-type English Setter breeding kennel in Winchester and Sedalia, Kentucky — breeding philosophy, setter showcase, planned litters, and puppy waitlist tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,205 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'jpowel25@gmail.com'
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidSetter(data) {
+      return data.keys().hasAll([
+          'id', 'registeredName', 'callName', 'role', 'sex', 'color',
+          'weightLbs', 'lineNote', 'kennelLocation', 'fieldStyle',
+          'temperament', 'healthClearances', 'imageKey', 'sortOrder', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'registeredName', 'callName', 'role', 'sex', 'color',
+          'weightLbs', 'lineNote', 'kennelLocation', 'fieldStyle',
+          'temperament', 'healthClearances', 'imageKey', 'sortOrder', 'updatedAt'
+        ])
+        && isValidId(data.id) && data.id.size() <= 64
+        && isValidString(data.registeredName, 2, 120)
+        && isValidString(data.callName, 1, 40)
+        && data.role in ['Sire', 'Dam', 'Foundation']
+        && data.sex in ['Male', 'Female']
+        && isValidString(data.color, 2, 60)
+        && isValidString(data.weightLbs, 2, 24)
+        && isValidString(data.lineNote, 2, 160)
+        && data.kennelLocation in ['Winchester, KY', 'Sedalia, KY']
+        && isValidString(data.fieldStyle, 5, 400)
+        && isValidString(data.temperament, 5, 400)
+        && isValidString(data.healthClearances, 3, 240)
+        && data.imageKey in ['sire', 'dam', 'hero', 'puppies', 'landscape']
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 100
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidLitter(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'sireName', 'damName', 'seasonLabel', 'expectedDate',
+          'kennelLocation', 'status', 'waitlistCapacity', 'openSpots',
+          'breedingNotes', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'sireName', 'damName', 'seasonLabel', 'expectedDate',
+          'kennelLocation', 'status', 'waitlistCapacity', 'openSpots',
+          'breedingNotes', 'updatedAt'
+        ])
+        && isValidId(data.id) && data.id.size() <= 64
+        && isValidString(data.title, 3, 120)
+        && isValidString(data.sireName, 2, 80)
+        && isValidString(data.damName, 2, 80)
+        && isValidString(data.seasonLabel, 2, 60)
+        && isValidString(data.expectedDate, 2, 60)
+        && data.kennelLocation in ['Winchester, KY', 'Sedalia, KY']
+        && data.status in ['Planning', 'Confirmed', 'Expecting', 'Puppies Home']
+        && data.waitlistCapacity is number && data.waitlistCapacity >= 1 && data.waitlistCapacity <= 30
+        && data.openSpots is number && data.openSpots >= 0 && data.openSpots <= 30
+        && data.openSpots <= data.waitlistCapacity
+        && isValidString(data.breedingNotes, 5, 600)
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll([
+          'applicantUid', 'applicantName', 'applicantEmail', 'phone', 'cityState',
+          'preferredLitterId', 'preferredLitterLabel', 'huntingFocus', 'preferredSex',
+          'yardFencing', 'experienceNotes', 'status', 'breederNotes',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'applicantUid', 'applicantName', 'applicantEmail', 'phone', 'cityState',
+          'preferredLitterId', 'preferredLitterLabel', 'huntingFocus', 'preferredSex',
+          'yardFencing', 'experienceNotes', 'status', 'breederNotes',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.applicantUid)
+        && isValidString(data.applicantName, 2, 100)
+        && isValidString(data.applicantEmail, 5, 160)
+        && isValidString(data.phone, 7, 32)
+        && isValidString(data.cityState, 2, 100)
+        && isValidId(data.preferredLitterId) && data.preferredLitterId.size() <= 64
+        && isValidString(data.preferredLitterLabel, 2, 120)
+        && data.huntingFocus in ['Upland Hunting', 'Family Companion', 'Both Field & Family']
+        && data.preferredSex in ['No Preference', 'Male (65-75 lbs)', 'Female (50-55 lbs)']
+        && isValidString(data.yardFencing, 2, 160)
+        && isValidString(data.experienceNotes, 10, 1200)
+        && data.status in ['Submitted', 'Under Review', 'Waitlist Confirmed', 'Matched', 'Archived']
+        && isValidString(data.breederNotes, 0, 800)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    // --- Collection Rules ---
+    match /setters/{setterId} {
+      allow get: if isValidId(setterId);
+      allow list: if true;
+      allow create: if isValidId(setterId) && isValidSetter(incoming()) && incoming().id == setterId && isAdmin();
+      allow update: if isValidId(setterId) && isValidSetter(incoming()) && incoming().id == existing().id && isAdmin();
+      allow delete: if isValidId(setterId) && isAdmin();
+    }
+
+    match /litters/{litterId} {
+      allow get: if isValidId(litterId);
+      allow list: if true;
+      allow create: if isValidId(litterId) && isValidLitter(incoming()) && incoming().id == litterId && isAdmin();
+      allow update: if isValidId(litterId) && isValidLitter(incoming()) && incoming().id == existing().id && isAdmin();
+      allow delete: if isValidId(litterId) && isAdmin();
+    }
+
+    match /applications/{applicationId} {
+      allow get: if isValidId(applicationId) && isSignedIn() && (existing().applicantUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.applicantUid == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().applicantUid == request.auth.uid
+        && incoming().status == 'Submitted'
+        && incoming().breederNotes == ''
+        && incoming().createdAt == request.time
+        && (
+          incoming().preferredLitterId == 'general-waitlist'
+          || exists(/databases/$(database)/documents/litters/$(incoming().preferredLitterId))
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().applicantUid == existing().applicantUid
+        && incoming().createdAt == existing().createdAt
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'breederNotes', 'preferredLitterId', 'preferredLitterLabel', 'updatedAt'
+            ])
+          )
+          || (
+            existing().applicantUid == request.auth.uid
+            && existing().status == 'Submitted'
+            && incoming().status == 'Submitted'
+            && incoming().breederNotes == existing().breederNotes
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'phone', 'cityState', 'huntingFocus', 'preferredSex',
+              'yardFencing', 'experienceNotes', 'preferredLitterId',
+              'preferredLitterLabel', 'updatedAt'
+            ])
+            && (
+              incoming().preferredLitterId == existing().preferredLitterId
+              || incoming().preferredLitterId == 'general-waitlist'
+              || exists(/databases/$(database)/documents/litters/$(incoming().preferredLitterId))
+            )
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(applicationId)
+        && (
+          isAdmin()
+          || (existing().applicantUid == request.auth.uid && existing().status == 'Submitted')
+        );
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if false;
+      allow write: if false;
+    }
+  }
+}
