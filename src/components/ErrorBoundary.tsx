@@ -28,18 +28,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render() {
     if (this.state.hasError) {
-      let friendlyMessage =
-        'Something went wrong while communicating with the kennel database. Please refresh and try again.';
-      try {
-        const parsed = JSON.parse(this.state.errorMessage);
-        if (parsed?.error) {
-          friendlyMessage = `Database request error (${parsed.operationType ?? 'operation'}): ${parsed.error}`;
-        }
-      } catch {
-        if (this.state.errorMessage) {
-          friendlyMessage = this.state.errorMessage;
-        }
-      }
+      const friendlyMessage =
+        this.state.errorMessage ||
+        'Something went wrong while loading this page. Please refresh and try again.';
 
       return (
         <div className="min-h-screen bg-[#F7F4EE] text-[#1C1917] flex items-center justify-center px-6 py-16">

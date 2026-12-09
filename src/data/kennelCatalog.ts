@@ -179,7 +179,6 @@ export const DEFAULT_SETTERS: SetterProfile[] = [
     healthClearances: 'OFA Hips Good · OFA Elbows Normal · BAER Normal',
     imageKey: 'sire',
     sortOrder: 1,
-    isCatalogFallback: true,
   },
   {
     id: 'laurel-ryman-dam',
@@ -198,7 +197,6 @@ export const DEFAULT_SETTERS: SetterProfile[] = [
     healthClearances: 'OFA Hips Good · OFA Thyroid Normal · BAER Normal',
     imageKey: 'dam',
     sortOrder: 2,
-    isCatalogFallback: true,
   },
   {
     id: 'sawyer-field-sire',
@@ -217,7 +215,6 @@ export const DEFAULT_SETTERS: SetterProfile[] = [
     healthClearances: 'OFA Hips Excellent · Elbows Normal · BAER Normal',
     imageKey: 'hero',
     sortOrder: 3,
-    isCatalogFallback: true,
   },
   {
     id: 'clover-foundation-dam',
@@ -236,7 +233,6 @@ export const DEFAULT_SETTERS: SetterProfile[] = [
     healthClearances: 'OFA Hips Good · Cardiac Normal · BAER Normal',
     imageKey: 'puppies',
     sortOrder: 4,
-    isCatalogFallback: true,
   },
 ];
 
@@ -254,7 +250,6 @@ export const DEFAULT_LITTERS: PlannedLitter[] = [
     openSpots: 3,
     breedingNotes:
       'Combining Boone’s clean shoulder layback and heavy bone with Laurel’s quiet nose and close range. Expecting orange belton and tricolor pups suited for both field and family homes.',
-    isCatalogFallback: true,
   },
   {
     id: 'autumn-2027-sawyer-clover',
@@ -269,6 +264,5 @@ export const DEFAULT_LITTERS: PlannedLitter[] = [
     openSpots: 5,
     breedingNotes:
       'Planned pairing out of our Sedalia household emphasizing biddable temperaments, thick protective feathering, and tireless foot-hunting stamina.',
-    isCatalogFallback: true,
   },
 ];
