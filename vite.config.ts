@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Cloudflare Pages serves the site from the project root.
+    base: '/',
     plugins: [
       react(),
       tailwindcss(),
