@@ -2,7 +2,6 @@ import { ArrowRight, ExternalLink, Mail, MapPin, Phone, Play } from 'lucide-reac
 import { useState } from 'react';
 import {
   EDITORIAL_IMAGES,
-  FIELD_DISPATCHES,
   KENNEL_HOUSEHOLDS,
   OWNER_TESTIMONIALS,
   PHILOSOPHY_PILLARS,
@@ -526,52 +525,8 @@ export function FieldDispatchesAndContactSection() {
   return (
     <section id="kennels" className="border-b border-[#E6E0D4]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        {/* Field Dispatches / Instagram & Field Film */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E6E0D4]">
-          <div>
-            <p className="text-xs tracking-widest uppercase text-[#78350F] mb-2">
-              Field Journal & Film
-            </p>
-            <h2 className="font-serif text-3xl font-medium text-[#1C1917]">
-              Dispatches from @flanaganspringskennel
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-5 shrink-0">
-            <a
-              href={YOUTUBE_WATCH_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#78350F] hover:underline underline-offset-4 whitespace-nowrap"
-            >
-              Wyoming Upland Hunt Film
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href="https://www.instagram.com/flanaganspringskennel/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#14532D] hover:underline underline-offset-4 whitespace-nowrap"
-            >
-              Follow on Instagram
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {FIELD_DISPATCHES.map((dispatch) => (
-            <article key={dispatch.title} className="bg-[#FBF9F5] border border-[#E6E0D4] p-6">
-              <p className="text-xs text-[#57534E] mb-2">
-                {dispatch.season} · {dispatch.handle}
-              </p>
-              <h3 className="font-serif text-xl font-medium text-[#1C1917]">{dispatch.title}</h3>
-              <p className="mt-2.5 text-sm text-[#57534E] leading-relaxed">{dispatch.excerpt}</p>
-            </article>
-          ))}
-        </div>
-
         {/* Two Kentucky Kennel Households */}
-        <div className="mt-14 pt-12 border-t border-[#E6E0D4]">
+        <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div className="flex items-center gap-4">
               <KennelLogo className="h-12 sm:h-14 w-auto shrink-0" />

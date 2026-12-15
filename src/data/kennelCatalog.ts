@@ -107,30 +107,6 @@ export const KENNEL_HOUSEHOLDS = [
   },
 ];
 
-export const FIELD_DISPATCHES = [
-  {
-    handle: '@flanaganspringskennel',
-    season: 'Autumn Coverts',
-    title: 'Close-Working Foot Range in Heavy Timber',
-    excerpt:
-      'Ryman-type setters naturally check back to the bell and stay within comfortable gun range through thick creek bottoms and autumn edges.',
-  },
-  {
-    handle: '@flanaganspringskennel',
-    season: 'Whelping Room Notes',
-    title: 'Early Neurological & Scent Introduction',
-    excerpt:
-      'From week three onward, pups explore grass, gravel, and feathered wings on the porch before beginning quiet overnight crate routines.',
-  },
-  {
-    handle: '@flanaganspringskennel',
-    season: 'Western Bird Country',
-    title: 'Substantial Bone for Prairie & Mountain Miles',
-    excerpt:
-      'Our 50–55 lb females and 65–75 lb males carry the coat, endurance, and steady demeanor required for multi-day upland trips out west.',
-  },
-];
-
 export const OWNER_TESTIMONIALS = [
   {
     quote:
