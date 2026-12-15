@@ -6,8 +6,6 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // Serve the project root locally and from its GitHub Pages repository path in production.
-    base: process.env.GITHUB_ACTIONS ? '/dog-proto/' : '/',
     plugins: [
       react(),
       tailwindcss(),
