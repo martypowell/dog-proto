@@ -12,6 +12,8 @@
   --color-fieldstone: #57534E;
   --color-forest: #14532D;
   --color-bronze: #78350F;
+  --color-setter-orange: #B43812;
+  --color-setter-orange-hover: #9B2F0E;
 }
 
 @layer base {

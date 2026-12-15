@@ -43,8 +43,9 @@ export function HeroSection({
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
           <div className="max-w-2xl">
-            <p className="text-xs tracking-widest uppercase text-[#E6E0D4] mb-3">
-              Winchester & Sedalia, Kentucky · Ryman-Type English Setters
+            <p className="text-xs tracking-widest uppercase text-[#E6E0D4] mb-3 flex items-center gap-2.5">
+              <span className="inline-block w-6 h-[2px] bg-[#C8431B] shrink-0" aria-hidden="true" />
+              <span>Winchester & Sedalia, Kentucky · Ryman-Type English Setters</span>
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-medium leading-[1.08] tracking-tight text-[#FBF9F5]">
               Close-working upland setters raised beside the family hearth.
@@ -59,7 +60,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onApplyClick}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#14532D] text-[#FBF9F5] border border-[#14532D] hover:bg-[#14532D]/90 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#B43812] text-[#FBF9F5] border border-[#B43812] hover:bg-[#9B2F0E] hover:border-[#9B2F0E] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FBF9F5]"
               >
                 Apply for Puppy Waitlist
                 <ArrowRight className="w-4 h-4" />
@@ -67,7 +68,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onExploreSetters}
-                className="inline-flex items-center px-5 py-2.5 text-sm font-medium border border-[#FBF9F5]/40 bg-[#1C1917]/45 text-[#FBF9F5] hover:bg-[#1C1917]/75 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center px-5 py-2.5 text-sm font-medium border border-[#FBF9F5]/45 bg-[#14532D]/75 text-[#FBF9F5] hover:bg-[#14532D] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FBF9F5]"
               >
                 Meet Our Setters
               </button>
@@ -119,7 +120,7 @@ export function PhilosophySection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5">
-            <p className="text-xs tracking-widest uppercase text-[#78350F] mb-3">
+            <p className="text-xs tracking-widest uppercase text-[#B43812] font-medium mb-3">
               Breeding Philosophy
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917] leading-tight">
@@ -134,7 +135,7 @@ export function PhilosophySection() {
 
             <div className="mt-8 bg-[#F7F4EE] border border-[#E6E0D4] p-3">
               <div className="flex items-center justify-between gap-2 mb-2.5">
-                <span className="text-xs tracking-wider uppercase text-[#78350F] font-medium">
+                <span className="text-xs tracking-wider uppercase text-[#B43812] font-medium">
                   Field Film · Wyoming Upland Hunt
                 </span>
                 <a
@@ -175,7 +176,7 @@ export function PhilosophySection() {
                       className="absolute inset-0 bg-gradient-to-t from-[#1C1917]/80 via-[#1C1917]/20 to-transparent"
                     />
                     <span className="absolute inset-0 flex items-center justify-center">
-                      <span className="w-12 h-12 flex items-center justify-center bg-[#FBF9F5] text-[#1C1917] border border-[#E6E0D4] group-hover:scale-105 transition-transform duration-200">
+                      <span className="w-12 h-12 flex items-center justify-center bg-[#FBF9F5] text-[#B43812] border border-[#E6E0D4] group-hover:border-[#B43812] group-hover:bg-[#B43812] group-hover:text-[#FBF9F5] group-hover:scale-105 transition-all duration-200">
                         <Play className="w-5 h-5 fill-current ml-0.5" />
                       </span>
                     </span>
@@ -195,7 +196,7 @@ export function PhilosophySection() {
           <div className="lg:col-span-7 divide-y divide-[#E6E0D4] border-y border-[#E6E0D4]">
             {PHILOSOPHY_PILLARS.map((pillar) => (
               <div key={pillar.index} className="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
-                <div className="sm:col-span-2 font-mono text-sm text-[#78350F] tabular-nums pt-0.5">
+                <div className="sm:col-span-2 font-mono text-sm font-medium text-[#B43812] tabular-nums pt-0.5">
                   {pillar.index}.
                 </div>
                 <div className="sm:col-span-10">
@@ -237,7 +238,7 @@ export function SettersShowcase({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-[#E6E0D4]">
           <div>
-            <p className="text-xs tracking-widest uppercase text-[#78350F] mb-2">
+            <p className="text-xs tracking-widest uppercase text-[#B43812] font-medium mb-2">
               Kennel Roster
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917]">
@@ -265,7 +266,7 @@ export function SettersShowcase({
                 onClick={() => setFilter(tab.key)}
                 className={`px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   filter === tab.key
-                    ? 'bg-[#FBF9F5] text-[#1C1917]'
+                    ? 'bg-[#B43812] text-[#FBF9F5]'
                     : 'text-[#57534E] hover:text-[#1C1917]'
                 }`}
               >
@@ -327,7 +328,7 @@ export function SettersShowcase({
                   <button
                     type="button"
                     onClick={() => onSelectSetter(setter)}
-                    className="text-sm font-medium text-[#1C1917] hover:text-[#14532D] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="text-sm font-medium text-[#B43812] hover:text-[#9B2F0E] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                   >
                     Inspect Pedigree
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -358,7 +359,7 @@ export function LittersAndCareSection({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="pb-8 border-b border-[#E6E0D4] flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs tracking-widest uppercase text-[#78350F] mb-2">
+            <p className="text-xs tracking-widest uppercase text-[#B43812] font-medium mb-2">
               Seasonal Breeding Schedule
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917]">
@@ -385,7 +386,7 @@ export function LittersAndCareSection({
               >
                 <div>
                   <div className="text-xs text-[#57534E] flex flex-wrap items-center gap-2 mb-3">
-                    <span className="font-medium text-[#78350F]">{litter.seasonLabel}</span>
+                    <span className="font-medium text-[#B43812]">{litter.seasonLabel}</span>
                     <span aria-hidden="true">·</span>
                     <span>{litter.status}</span>
                     <span aria-hidden="true">·</span>
@@ -427,7 +428,7 @@ export function LittersAndCareSection({
                   <button
                     type="button"
                     onClick={() => onInquireLitter(litter)}
-                    className="px-4 py-2 text-sm font-medium bg-[#14532D] text-[#FBF9F5] hover:bg-[#14532D]/90 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-4 py-2 text-sm font-medium bg-[#B43812] text-[#FBF9F5] hover:bg-[#9B2F0E] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B43812]"
                   >
                     Inquire for This Pairing
                   </button>
@@ -447,7 +448,7 @@ export function LittersAndCareSection({
             />
           </div>
           <div className="lg:col-span-6">
-            <p className="text-xs tracking-widest uppercase text-[#78350F] mb-2">
+            <p className="text-xs tracking-widest uppercase text-[#B43812] font-medium mb-2">
               Early Raising Standard
             </p>
             <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#1C1917]">
@@ -474,7 +475,7 @@ export function TestimonialsSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="pb-8 border-b border-[#E6E0D4] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs tracking-widest uppercase text-[#78350F] mb-2">
+            <p className="text-xs tracking-widest uppercase text-[#B43812] font-medium mb-2">
               In Field & Home
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917]">
@@ -504,7 +505,9 @@ export function TestimonialsSection() {
               </div>
               <div className="flex-1 flex flex-col justify-between p-6 sm:p-7">
                 <blockquote className="m-0 font-serif italic text-base sm:text-lg text-[#1C1917] leading-relaxed">
-                  “{item.quote}”
+                  <span className="text-[#B43812] not-italic font-semibold mr-0.5">“</span>
+                  {item.quote}
+                  <span className="text-[#B43812] not-italic font-semibold ml-0.5">”</span>
                 </blockquote>
                 <figcaption className="mt-6 pt-4 border-t border-[#E6E0D4] min-h-[4rem]">
                   <p className="text-sm font-medium text-[#1C1917]">{item.ownerName}</p>
@@ -531,7 +534,7 @@ export function FieldDispatchesAndContactSection() {
             <div className="flex items-center gap-4">
               <KennelLogo className="h-12 sm:h-14 w-auto shrink-0" />
               <div>
-                <p className="text-xs tracking-widest uppercase text-[#78350F] mb-1">
+                <p className="text-xs tracking-widest uppercase text-[#B43812] font-medium mb-1">
                   Kentucky Kennels
                 </p>
                 <h2 className="font-serif text-3xl font-medium text-[#1C1917]">
@@ -541,9 +544,9 @@ export function FieldDispatchesAndContactSection() {
             </div>
             <a
               href="mailto:flanaganspringskennel@gmail.com"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#1C1917] hover:text-[#14532D]"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#14532D] hover:text-[#B43812] transition-colors"
             >
-              <Mail className="w-4 h-4 text-[#78350F]" />
+              <Mail className="w-4 h-4 text-[#B43812]" />
               flanaganspringskennel@gmail.com
             </a>
           </div>
@@ -551,14 +554,14 @@ export function FieldDispatchesAndContactSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {KENNEL_HOUSEHOLDS.map((kennel) => (
               <div key={kennel.cityState} className="bg-[#FBF9F5] border border-[#E6E0D4] p-6 sm:p-8">
-                <p className="text-xs text-[#78350F] uppercase tracking-wider mb-1">
+                <p className="text-xs text-[#B43812] font-medium uppercase tracking-wider mb-1">
                   {kennel.region} · {kennel.cityState}
                 </p>
                 <h3 className="font-serif text-2xl font-medium text-[#1C1917]">
                   {kennel.stewards}
                 </h3>
                 <p className="mt-2 text-sm text-[#57534E] flex items-start gap-2">
-                  <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#78350F]" />
+                  <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#14532D]" />
                   <span>{kennel.address}</span>
                 </p>
                 <div className="mt-5 pt-4 border-t border-[#E6E0D4] flex flex-wrap gap-6">
@@ -566,9 +569,9 @@ export function FieldDispatchesAndContactSection() {
                     <a
                       key={person.label}
                       href={person.href}
-                      className="inline-flex items-center gap-2 text-sm text-[#1C1917] hover:text-[#14532D] tabular-nums"
+                      className="inline-flex items-center gap-2 text-sm text-[#1C1917] hover:text-[#B43812] transition-colors tabular-nums"
                     >
-                      <Phone className="w-3.5 h-3.5 text-[#78350F]" />
+                      <Phone className="w-3.5 h-3.5 text-[#14532D]" />
                       <span>
                         {person.label}: {person.phone}
                       </span>

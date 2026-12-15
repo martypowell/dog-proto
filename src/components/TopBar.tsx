@@ -33,7 +33,7 @@ export function TopBar({ onNavigate, onApplyClick }: TopBarProps) {
             e.preventDefault();
             handleLinkClick('top');
           }}
-          className="inline-flex items-center gap-3 font-serif text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-[#1C1917] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14532D]"
+          className="inline-flex items-center gap-3 font-serif text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-[#1C1917] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B43812]"
         >
           <KennelLogo className="h-8 sm:h-9 w-auto shrink-0" />
           <span>Flanagan Springs Kennel</span>
@@ -52,7 +52,7 @@ export function TopBar({ onNavigate, onApplyClick }: TopBarProps) {
                 e.preventDefault();
                 handleLinkClick(item.id);
               }}
-              className="py-1.5 hover:text-[#1C1917] hover:underline underline-offset-4 decoration-[#78350F] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14532D]"
+              className="py-1.5 hover:text-[#1C1917] hover:underline underline-offset-4 decoration-[#B43812] decoration-2 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B43812]"
             >
               {item.label}
             </a>
@@ -67,7 +67,7 @@ export function TopBar({ onNavigate, onApplyClick }: TopBarProps) {
               setMobileOpen(false);
               onApplyClick();
             }}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-[#14532D] text-[#FBF9F5] hover:bg-[#14532D]/90 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532D] cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-[#B43812] text-[#FBF9F5] hover:bg-[#9B2F0E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B43812] cursor-pointer"
           >
             Apply for Puppy
           </button>
@@ -105,7 +105,7 @@ export function TopBar({ onNavigate, onApplyClick }: TopBarProps) {
               setMobileOpen(false);
               onApplyClick();
             }}
-            className="w-full mt-2 px-4 py-2.5 text-sm font-medium bg-[#14532D] text-[#FBF9F5] hover:bg-[#14532D]/90 transition-colors whitespace-nowrap cursor-pointer"
+            className="w-full mt-2 px-4 py-2.5 text-sm font-medium bg-[#B43812] text-[#FBF9F5] hover:bg-[#9B2F0E] transition-colors whitespace-nowrap cursor-pointer"
           >
             Apply for Puppy
           </button>

@@ -156,7 +156,7 @@ export function ApplicationAndTracker({
     <section id="apply" className="border-b border-[#E6E0D4] bg-[#FBF9F5]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="pb-8 border-b border-[#E6E0D4]">
-          <p className="text-xs tracking-widest uppercase text-[#78350F] mb-2">
+          <p className="text-xs tracking-widest uppercase text-[#B43812] font-medium mb-2">
             Waitlist Inquiry
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917]">
@@ -172,17 +172,17 @@ export function ApplicationAndTracker({
               </h3>
               <ol className="mt-4 space-y-4 text-sm text-[#57534E]">
                 <li>
-                  <span className="font-mono text-xs text-[#78350F] mr-2">01.</span>
+                  <span className="font-mono text-xs font-medium text-[#B43812] mr-2">01.</span>
                   Share your household, yard, and upland hunting or companion plans below so we
                   understand what fits your home best.
                 </li>
                 <li>
-                  <span className="font-mono text-xs text-[#78350F] mr-2">02.</span>
+                  <span className="font-mono text-xs font-medium text-[#B43812] mr-2">02.</span>
                   Brock, Susan, Jordan, or Jessie will review your inquiry and follow up by phone or
                   email to discuss upcoming pairings.
                 </li>
                 <li>
-                  <span className="font-mono text-xs text-[#78350F] mr-2">03.</span>
+                  <span className="font-mono text-xs font-medium text-[#B43812] mr-2">03.</span>
                   Once puppies arrive and begin socialization, we match each home thoughtfully around
                   temperament and readiness.
                 </li>
@@ -257,7 +257,7 @@ export function ApplicationAndTracker({
                   value={applicantName}
                   onChange={(e) => setApplicantName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#B43812]"
                 />
               </div>
 
@@ -276,7 +276,7 @@ export function ApplicationAndTracker({
                   value={applicantEmail}
                   onChange={(e) => setApplicantEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#B43812]"
                 />
               </div>
 
@@ -295,7 +295,7 @@ export function ApplicationAndTracker({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="(859) 555-0192"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] tabular-nums focus:outline-none focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] tabular-nums focus:outline-none focus:border-[#B43812]"
                 />
               </div>
 
@@ -314,7 +314,7 @@ export function ApplicationAndTracker({
                   value={cityState}
                   onChange={(e) => setCityState(e.target.value)}
                   placeholder="Lexington, KY"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#B43812]"
                 />
               </div>
 
@@ -329,7 +329,7 @@ export function ApplicationAndTracker({
                   id="app-litter"
                   value={selectedLitterChoice}
                   onChange={(e) => setSelectedLitterChoice(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#B43812]"
                 >
                   <option value="general-waitlist">
                     General Ryman Waitlist (Next Suitable Pairing)
@@ -353,7 +353,7 @@ export function ApplicationAndTracker({
                   id="app-focus"
                   value={huntingFocus}
                   onChange={(e) => setHuntingFocus(e.target.value as HuntingFocus)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#B43812]"
                 >
                   <option value="Both Field & Family">Both Field & Family</option>
                   <option value="Upland Hunting">Upland Hunting</option>
@@ -372,7 +372,7 @@ export function ApplicationAndTracker({
                   id="app-sex"
                   value={preferredSex}
                   onChange={(e) => setPreferredSex(e.target.value as PreferredSex)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#B43812]"
                 >
                   <option value="No Preference">No Preference</option>
                   <option value="Female (50-55 lbs)">Female (50-55 lbs)</option>
@@ -395,7 +395,7 @@ export function ApplicationAndTracker({
                   value={yardFencing}
                   onChange={(e) => setYardFencing(e.target.value)}
                   placeholder="e.g., Half-acre fenced yard near woodland trails; dog lives indoors"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#B43812]"
                 />
               </div>
 
@@ -414,7 +414,7 @@ export function ApplicationAndTracker({
                   value={experienceNotes}
                   onChange={(e) => setExperienceNotes(e.target.value)}
                   placeholder="Share your family schedule, any prior sporting breeds, and what upland birds or trails you hope to share with a Ryman setter..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#E6E0D4] text-[#1C1917] focus:outline-none focus:border-[#B43812]"
                 />
               </div>
             </div>
@@ -425,7 +425,7 @@ export function ApplicationAndTracker({
               </span>
               <button
                 type="submit"
-                className="px-6 py-3 text-sm font-medium bg-[#14532D] text-[#FBF9F5] hover:bg-[#14532D]/90 transition-colors whitespace-nowrap cursor-pointer"
+                className="px-6 py-3 text-sm font-medium bg-[#B43812] text-[#FBF9F5] hover:bg-[#9B2F0E] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B43812]"
               >
                 Prepare Waitlist Application
               </button>

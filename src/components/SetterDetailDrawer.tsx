@@ -36,7 +36,7 @@ export function SetterDetailDrawer({ setter, onClose, onInquire }: SetterDetailD
         <div>
           <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#E6E0D4]">
             <div>
-              <p className="text-xs tracking-widest uppercase text-[#57534E] mb-1.5">
+              <p className="text-xs tracking-widest uppercase text-[#B43812] font-medium mb-1.5">
                 {setter.role} · {setter.sex} · {setter.kennelLocation}
               </p>
               <h2
@@ -108,7 +108,7 @@ export function SetterDetailDrawer({ setter, onClose, onInquire }: SetterDetailD
               onClose();
               onInquire();
             }}
-            className="px-5 py-2.5 text-sm font-medium bg-[#14532D] text-[#FBF9F5] hover:bg-[#14532D]/90 transition-colors whitespace-nowrap cursor-pointer"
+            className="px-5 py-2.5 text-sm font-medium bg-[#B43812] text-[#FBF9F5] hover:bg-[#9B2F0E] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B43812]"
           >
             Inquire About Upcoming Litters
           </button>
